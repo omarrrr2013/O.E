@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار الديني - المرحلة الإعدادية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a5f2a 0%, #0d3b1e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 3px solid #ffd700;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .header h2 {
+            font-size: 1.3em;
+            margin-top: 10px;
+            color: #e0e0e0;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card-title {
+            font-size: 1.4em;
+            color: #ffd700;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        input, select, textarea {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #ffd700;
+        }
+        button {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a1a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+        }
+        button.danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: #fff;
+        }
+        button.success {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: #fff;
+        }
+        button.info {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: #fff;
+        }
+        .hidden { display: none !important; }
+        .student-info {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 4px solid #ffd700;
+        }
+        .student-info p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        .question-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 4px solid #17a2b8;
+        }
+        .question-box h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .option {
+            display: block;
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #ffd700;
+        }
+        .option.selected {
+            background: rgba(255,215,0,0.3);
+            border-color: #ffd700;
+        }
+        .option input {
+            display: none;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th {
+            background: rgba(255,215,0,0.2);
+            color: #ffd700;
+            font-weight: bold;
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-success { background: #28a745; }
+        .badge-danger { background: #dc3545; }
+        .badge-warning { background: #ffc107; color: #333; }
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: rgba(255,215,0,0.3);
+            border-color: #ffd700;
+        }
+        .timer {
+            font-size: 1.5em;
+            color: #ffd700;
+            text-align: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .alert-success { background: rgba(40,167,69,0.3); border: 1px solid #28a745; }
+        .alert-danger { background: rgba(220,53,69,0.3); border: 1px solid #dc3545; }
+        .alert-warning { background: rgba(255,193,7,0.3); border: 1px solid #ffc107; color: #fff; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.5em; }
+        }
+        .result-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-right: 4px solid #28a745;
+        }
+        .result-card.fail { border-right-color: #dc3545; }
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+        }
+        .progress-fill.fail {
+            background: linear-gradient(90deg, #dc3545, #e74c3c);
+        }
+        .review-answer {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+        }
+        .review-answer.correct { background: rgba(40,167,69,0.2); border-right: 3px solid #28a745; }
+        .review-answer.wrong { background: rgba(220,53,69,0.2); border-right: 3px solid #dc3545; }
+        .login-box {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-number {
+            font-size: 2em;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #ccc;
+            margin-top: 5px;
+        }
+        .password-section {
+            background: rgba(255,215,0,0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .password-section h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a5f2a, #0d3b1e);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ffd700;
+            text-align: center;
+        }
+        .modal-content h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        .small-btn {
+            width: auto;
+            padding: 8px 20px;
+            display: inline-block;
+            margin: 5px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+    </style>
+    <!-- إرسال البريد عبر Formspree -->
+    <script>
+        // استبدل YOUR_FORM_ID بـ ID من formspree.io/f/YOUR_FORM_ID
+        const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORM_ID';
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- الصفحة الرئيسية -->
+        <div id="page-home">
+            <div class="header">
+                <h1>📖 الاختبار الديني</h1>
+                <h2>المرحلة الإعدادية - الصف الثاني الإعدادي</h2>
+            </div>
+            <div class="card login-box">
+                <div class="card-title">🔐 تسجيل الدخول</div>
+                <div id="login-error" class="alert alert-danger hidden"></div>
+                <input type="text" id="login-code" placeholder="" autocomplete="off">
+                <button onclick="login()">دخول</button>
+                <div style="margin-top: 15px; text-align: center;">
+                    <button class="info small-btn" onclick="showAdminLogin()">⚙️ الإدارة العامة</button>
+                    <button class="success small-btn" onclick="showReviewerLogin()">👁️ المراجعين</button>
+                    <button class="small-btn" style="background: linear-gradient(135deg, #6c757d, #5a6268); color: #fff;" onclick="showResultsLogin()">📊 نتيجة</button>
+                    <button class="small-btn" style="background: linear-gradient(135deg, #fd7e14, #e8590c); color: #fff;" onclick="showStudentResultLogin()">🎓 نتيجتي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الطالب -->
+        <div id="page-student" class="hidden">
+            <div class="header">
+                <h1>📖 الاختبار الديني</h1>
+                <h2 id="student-header-name"></h2>
+            </div>
+            <div id="student-profile" class="card">
+                <div class="card-title">👤 بيانات الطالب</div>
+                <div class="student-info" id="student-info-display"></div>
+                <div id="student-taken-msg" class="alert alert-danger hidden">
+                    ⚠️ لقد قمت بأداء هذا الاختبار مسبقاً ولا يمكنك إعادته.
+                </div>
+                <button id="btn-start-exam" onclick="startExam()">📝 بدء الاختبار</button>
+                <button id="btn-view-result" class="success hidden" onclick="viewMyResult()">📊 عرض نتيجتي</button>
+            </div>
+            <div id="exam-section" class="hidden">
+                <div class="timer" id="exam-timer">⏱️ الوقت المتبقي: --:--</div>
+                <div id="questions-container"></div>
+                <button onclick="submitExam()">✅ إنهاء الاختبار وتسليمه</button>
+            </div>
+            <div id="exam-finished" class="hidden">
+                <div class="alert alert-success">
+                    ✅ تم تسليم الاختبار بنجاح!<br>
+                    <strong>لن تظهر درجتك الآن. سيتم مراجعتها من قبل المراجعين.</strong>
+                </div>
+                <button onclick="location.reload()">🔙 خروج</button>
+            </div>
+        </div>
+
+        <!-- صفحة الإدارة العامة -->
+        <div id="page-admin" class="hidden">
+            <div class="header">
+                <h1>⚙️ الإدارة العامة</h1>
+                <h2>التحكم الكامل في الاختبار</h2>
+            </div>
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="switchAdminTab('dashboard')">📊 لوحة التحكم</div>
+                <div class="nav-tab" onclick="switchAdminTab('questions')">❓ الأسئلة</div>
+                <div class="nav-tab" onclick="switchAdminTab('students')">👥 الطلاب</div>
+                <div class="nav-tab" onclick="switchAdminTab('secrets')">🔐 الأرقام السرية</div>
+                <div class="nav-tab" onclick="switchAdminTab('records')">📝 سجل الاختبارات</div>
+                <div class="nav-tab" onclick="switchAdminTab('results')">📊 النتائج</div>
+                <div class="nav-tab" onclick="switchAdminTab('special')">🔄 اللجنة الخاصة</div>
+            </div>
+
+            <div id="admin-dashboard" class="card">
+                <div class="card-title">📊 إحصائيات عامة</div>
+                <div class="stats-grid" id="admin-stats"></div>
+            </div>
+
+            <div id="admin-questions" class="card hidden">
+                <div class="card-title">❓ إدارة الأسئلة</div>
+                <div id="questions-list"></div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,0.2);">
+                    <h4 style="color: #ffd700; margin-bottom: 10px;">➕ إضافة سؤال جديد</h4>
+                    <select id="new-q-type" onchange="toggleQuestionType()" style="margin-bottom: 10px;">
+                        <option value="mcq">اختيار من متعدد</option>
+                        <option value="fill">أكمل (إملاء)</option>
+                    </select>
+                    <input type="text" id="new-q-text" placeholder="نص السؤال">
+
+                    <div id="mcq-fields">
+                        <div class="grid-2">
+                            <input type="text" id="new-q-opt1" placeholder="الاختيار أ">
+                            <input type="text" id="new-q-opt2" placeholder="الاختيار ب">
+                            <input type="text" id="new-q-opt3" placeholder="الاختيار ج">
+                            <input type="text" id="new-q-opt4" placeholder="الاختيار د">
+                        </div>
+                        <select id="new-q-correct">
+                            <option value="0">الإجابة الصحيحة: أ</option>
+                            <option value="1">الإجابة الصحيحة: ب</option>
+                            <option value="2">الإجابة الصحيحة: ج</option>
+                            <option value="3">الإجابة الصحيحة: د</option>
+                        </select>
+                    </div>
+
+                    <div id="fill-fields" class="hidden">
+                        <input type="text" id="new-q-fill-answer" placeholder="الإجابة الصحيحة (للتصحيح التلقائي)">
+                        <p style="color: #ccc; font-size: 0.85em; margin-top: 5px;">ملاحظة: أسئلة الأكمل تحتاج مراجعة يدوية من المراجعين.</p>
+                    </div>
+
+                    <input type="number" id="new-q-marks" placeholder="الدرجة" value="1" min="1">
+                    <button class="success" onclick="addQuestion()">➕ إضافة السؤال</button>
+                </div>
+            </div>
+
+            <div id="admin-students" class="card hidden">
+                <div class="card-title">👥 بيانات الطلاب</div>
+                <div class="password-section">
+                    <h4>🔐 تعديل بيانات الطلاب</h4>
+                    <input type="password" id="edit-students-pass" placeholder="">
+                    <button onclick="unlockStudentEdit()">🔓 فتح التعديل</button>
+                </div>
+                <div id="students-edit-area" class="hidden">
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>الصف</th>
+                                    <th>المرحلة</th>
+                                    <th>الكود</th>
+                                    <th>الرقم السري</th>
+                                    <th>تعديل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-secrets" class="card hidden">
+                <div class="card-title">🔐 الأرقام السرية</div>
+                <div class="password-section">
+                    <h4>🔐 الأرقام السرية للطلاب</h4>
+                    <input type="password" id="secrets-pass" placeholder="">
+                    <button onclick="unlockSecrets()">🔓 فتح</button>
+                </div>
+                <div id="secrets-area" class="hidden">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>الاسم</th><th>الكود</th><th>الرقم السري</th><th>الحالة</th></tr>
+                            </thead>
+                            <tbody id="secrets-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-records" class="card hidden">
+                <div class="card-title">📝 سجل الاختبارات</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>الطالب</th><th>الكود</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th><th>التاريخ</th><th>المراجع</th></tr>
+                        </thead>
+                        <tbody id="records-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="admin-results" class="card hidden">
+                <div class="card-title">📊 النتائج والأعمال</div>
+                <div id="results-container"></div>
+            </div>
+
+            <div id="admin-special" class="card hidden">
+                <div class="card-title">🔄 اللجنة الخاصة - إعادة الامتحان</div>
+                <p style="margin-bottom: 15px; color: #ccc;">اختر الطالب لإعادة السماح له بأداء الامتحان مرة أخرى (لجنة خاصة).</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>#</th><th>الاسم</th><th>الكود</th><th>الحالة</th><th>إجراء</th></tr>
+                        </thead>
+                        <tbody id="special-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button onclick="logout()" class="danger" style="margin-top: 20px;">🔙 خروج</button>
+        </div>
+
+        <!-- صفحة المراجعين -->
+        <div id="page-reviewer" class="hidden">
+            <div class="header">
+                <h1>👁️ قسم المراجعين</h1>
+                <h2>مراجعة اختبارات الطلاب</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">📋 الاختبارات المنتظرة المراجعة</div>
+                <div id="review-pendi
